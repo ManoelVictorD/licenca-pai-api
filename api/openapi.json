@@ -1,0 +1,97 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Licença Pai API",
+    "version": "1.0.0",
+    "description": "Cálculo da licença-paternidade pela Lei 15.371/2026 e pelo Decreto 13.213/2026."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Saúde do serviço local",
+        "responses": {
+          "200": {
+            "description": "Serviço no ar"
+          }
+        }
+      }
+    },
+    "/v1/licenca": {
+      "get": {
+        "summary": "Calcula dias, último dia, retorno e estabilidade",
+        "parameters": [
+          {
+            "name": "dataEvento",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "tipoEvento",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "nascimento",
+                "adocao",
+                "guarda"
+              ]
+            }
+          },
+          {
+            "name": "vinculo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "empregado",
+                "autonomo",
+                "mei",
+                "domestico",
+                "avulso"
+              ]
+            }
+          },
+          {
+            "name": "dataAviso",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "empresaCidada",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "deficiencia",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cálculo com fonte"
+          },
+          "422": {
+            "description": "Entrada inválida com detalhes"
+          }
+        }
+      }
+    }
+  }
+}

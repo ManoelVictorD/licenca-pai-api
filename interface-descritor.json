@@ -1,0 +1,30 @@
+{
+  "nome": "licenca-pai-api",
+  "tipo_interface": "APIs",
+  "secoes": [
+    "papelaria-topo",
+    "linha-do-tempo",
+    "formulario",
+    "resultado",
+    "salvos",
+    "fontes"
+  ],
+  "header_nav": "marca-centro",
+  "cards": {
+    "geometria": "cartao-papel",
+    "raio": "10px",
+    "sombra": "suave",
+    "colunas": 3
+  },
+  "tipografia": {
+    "display": "Georgia, 'Times New Roman', serif",
+    "corpo": "Liberation Sans",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "16px",
+    "container": "980px"
+  },
+  "grafico": "linha-temporal",
+  "rolagem": "rolagem-secoes"
+}

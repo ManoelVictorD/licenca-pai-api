@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Licença Pai API - Licença-paternidade de 10 dias em 2027, calculada por API e na tela</title>
+<meta name="description" content="API e calculadora da licença-paternidade de 10 dias a partir de 01/01/2027 (Lei 15.371/2026 e Decreto 13.213/2026), com aviso de 30 dias, estabilidade, Empresa Cidadã e acréscimo de um terço.">
+<meta name="theme-color" content="#f4efe4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Licença Pai API">
+<meta property="og:description" content="API e calculadora da licença-paternidade de 10 dias a partir de 01/01/2027 (Lei 15.371/2026 e Decreto 13.213/2026), com aviso de 30 dias, estabilidade, Empresa Cidadã e acréscimo de um terço.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Licença Pai API", "url": "https://manoelvictord.github.io/licenca-pai-api/", "description": "API e calculadora da licença-paternidade de 10 dias a partir de 01/01/2027 (Lei 15.371/2026 e Decreto 13.213/2026), com aviso de 30 dias, estabilidade, Empresa Cidadã e acréscimo de um terço.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-timeline">
+<a class="skip-link" href="#conteúdo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="marca" role="img" aria-label="Licença Pai API: Licença-paternidade de 10 dias em 2027, calculada por API e na tela">
+      <p class="marca-nome" aria-hidden="true">Licença Pai API</p>
+      <p class="marca-tipo" aria-hidden="true">APIs · lote de 31/12/2026</p>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">Lei 15.371/2026 e Decreto 13.213/2026 · vigência em 01/01/2027</p>
+      <h1>Licença-paternidade de 10 dias em 2027, calculada por API e na tela</h1>
+      <p class="sub">A licença-paternidade sobe de <strong>5 para 10 dias</strong> em 01/01/2027, depois 15 em 2028 e 20 em 2029. Empresa, folha e autônomo que calculam com a regra antiga erram prazo, aviso e retorno. Calcule aqui ou chame a API local.</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir">Conferir com os seus dados</h2>
+    <p class="ajuda">Tudo roda neste aparelho. Nada é enviado, nenhuma conta é pedida e nenhuma senha, CPF ou cartão entra aqui.</p>
+    <form id="form-conferencia" novalidate>
+        <div class="campo"><label for="campo-dataEvento">Data do nascimento, adoção ou guarda</label><input id="campo-dataEvento" name="dataEvento" type="date"></div>
+        <div class="campo"><label for="campo-tipoEvento">Tipo do evento</label><select id="campo-tipoEvento" name="tipoEvento"><option value="nascimento">Nascimento</option><option value="adocao">Adoção</option><option value="guarda">Guarda judicial para adoção</option></select></div>
+        <div class="campo"><label for="campo-vinculo">Vínculo de trabalho</label><select id="campo-vinculo" name="vinculo"><option value="empregado">Empregado</option><option value="autonomo">Autônomo</option><option value="mei">MEI</option><option value="domestico">Doméstico</option><option value="avulso">Trabalhador avulso</option></select></div>
+        <div class="campo"><label for="campo-dataAviso">Data do aviso à empresa, se já avisou</label><input id="campo-dataAviso" name="dataAviso" type="date" aria-describedby="ajuda-dataAviso"><p class="ajuda" id="ajuda-dataAviso">A lei pede pelo menos 30 dias de antecedência.</p></div>
+        <div class="campo campo-check"><label for="campo-empresaCidada"><input id="campo-empresaCidada" name="empresaCidada" type="checkbox"> Empresa do Programa Empresa Cidadã</label></div>
+        <div class="campo campo-check"><label for="campo-deficiencia"><input id="campo-deficiencia" name="deficiencia" type="checkbox" aria-describedby="ajuda-deficiencia"> Criança ou adolescente com deficiência</label><p class="ajuda" id="ajuda-deficiencia">Aumenta o período em um terço.</p></div>
+      <div class="acoes-form">
+        <button type="submit" class="botao-principal">Conferir</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver exemplo</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos">Salvos neste aparelho</h2>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-form">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos em JSON</button>
+      <label class="botao-secundario rotulo-importar" for="importar">Importar salvos</label>
+      <input id="importar" type="file" accept="application/json" class="oculto">
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li><strong>lei</strong>: Lei 15.371/2026, arts. 2º, 11 e 14: 10 dias a partir de 01/01/2027, 15 em 2028 e 20 em 2029 se a meta fiscal for cumprida; Decreto 13.213/2026 regulamenta o salário-paternidade (fonte de 23/12/2026).</li>
+        <li><strong>cidada</strong>: Programa Empresa Cidadã: prorrogação de 15 dias além do período obrigatório, total de 25 dias em 2027, conforme a Lei 15.371/2026 e fontes de dezembro de 2026 (fonte de 23/12/2026).</li>
+        <li><strong>aviso</strong>: Lei 15.371/2026, art. 3º: comunicação com pelo menos 30 dias de antecedência, com atestado da data provável do parto ou certidão da Vara da Infância (fonte de 23/12/2026).</li>
+        <li><strong>estabilidade</strong>: Lei 15.371/2026, art. 4º: sem dispensa arbitrária ou sem justa causa do início da licença até um mês depois do fim; férias podem ser emendadas logo depois (fonte de 23/12/2026).</li>
+        <li><strong>reembolso</strong>: Decreto 13.213/2026: empresa paga o empregado e o reembolso segue termos da Receita Federal, sem prazo nem passo a passo fechado na fonte consultada em dezembro de 2026 (fonte de 23/12/2026).</li>
+    </ul>
+    <p>Dados conferidos em 31/12/2026 e válidos até 31/03/2027. Depois dessa data o teste de frescor do repositório falha de propósito até as fontes serem reconferidas. Ferramenta educativa e local, sem vínculo com órgão público, banco, loja ou plataforma citada.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>Licença Pai API · código aberto em <a href="https://github.com/ManoelVictorD/licenca-pai-api">github.com/ManoelVictorD/licenca-pai-api</a> · grátis, offline e sem cadastro.</p>
+</footer>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
