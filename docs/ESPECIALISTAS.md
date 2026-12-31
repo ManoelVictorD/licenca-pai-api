@@ -28,9 +28,9 @@ não aplicável nomeado, nunca por improbabilidade.
 | Referencia estudada | Decisao que ela sustentou | Evidencia no produto |
 |---|---|---|
 | go-chi/chi (A108, 2026-12-31) | API pequena e explicita, rota a rota, sem framework pesado: /health e /v1/licenca com erro legível | api/servidor.mjs somente em 127.0.0.1, 405/404/422; api/openapi.json; docs/API.md |
-| apache/apisix (A108, 2026-12-31) | Contrato antes do codigo: OpenAPI descreve entrada, saida e erro antes de qualquer integração | api/openapi.json versionado e conferido nos testes estaticos |
+| apache/apisix (A108, 2026-12-31) | Contrato antes do codigo: OpenAPI descreve entrada, saída e erro antes de qualquer integração | api/openapi.json versionado e conferido nos testes estaticos |
 | microsoft/playwright (Testes) | Teste no navegador real além do unitario: console silencioso, axe e regressao visual no CI | scripts/console-check.mjs e job de gate visual em .github/workflows/ci.yml |
-| GoogleChrome/workbox (PWA) | Offline depois da primeira visita, sem conta e sem enviar dado da familia para servidor | service worker do shell e registros somente locais em src/lib/store.js |
+| GoogleChrome/workbox (PWA) | Offline depois da primeira visita, sem conta e sem enviar dado da família para servidor | service worker do shell e registros somente locais em src/lib/store.js |
 
 ## Verificação
 

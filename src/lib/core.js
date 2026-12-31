@@ -110,15 +110,15 @@ export function avaliar(e, hoje) {
   r.sinais.push(sinal(base.dias === 5 ? 'atencao' : 'ok', `Base de ${base.dias} dias`,
     base.dias === 5
       ? 'Evento até 31/12/2026 segue a regra antiga de 5 dias. A lei nova entra em vigor em 01/01/2027 e não traz regra de transição para licença já comecada.'
-      : `A partir de 01/01/2027 a licença e de 10 dias, sobe para 15 em 2028 e para 20 em 2029${base.condicional ? ', esta ultima etapa condicionada ao cumprimento da meta fiscal' : ''}.`, 'lei'));
+      : `A partir de 01/01/2027 a licença e de 10 dias, sobe para 15 em 2028 e para 20 em 2029${base.condicional ? ', esta última etapa condicionada ao cumprimento da meta fiscal' : ''}.`, 'lei'));
   if (base.condicional) r.sinais.push(sinal('atencao', 'Etapa de 2029 e condicional', 'Os 20 dias so se efetivam se a meta fiscal do Anexo de Metas Fiscais da LDO tiver sido cumprida. Confirme perto da data antes de prometer o prazo a alguem.', 'lei'));
-  if (extraDeficiencia) r.sinais.push(sinal('ok', 'Acrescimo de um terco', `Criança ou adolescente com deficiência aumenta o periodo em um terco: mais ${extraDeficiencia} dias sobre a base de ${base.dias}.`, 'lei'));
+  if (extraDeficiencia) r.sinais.push(sinal('ok', 'Acrescimo de um terco', `Criança ou adolescente com deficiência aumenta o período em um terco: mais ${extraDeficiencia} dias sobre a base de ${base.dias}.`, 'lei'));
   if (e.empresaCidada && e.vinculo !== 'empregado') r.sinais.push(sinal('atencao', 'Empresa Cidada não se aplica aqui', 'A prorrogação de 15 dias e do vinculo empregado em empresa do Programa Empresa Cidada. Neste vinculo ela não foi somada.', 'cidada'));
-  if (extraCidada) r.sinais.push(sinal('ok', 'Prorrogacao Empresa Cidada', 'Mais 15 dias além do periodo obrigatorio. Em 2027 o total chega a 25 dias.', 'cidada'));
+  if (extraCidada) r.sinais.push(sinal('ok', 'Prorrogacao Empresa Cidada', 'Mais 15 dias além do período obrigatorio. Em 2027 o total chega a 25 dias.', 'cidada'));
   if (avisoOk === false) r.sinais.push(sinal('impeditivo', 'Aviso com menos de 30 dias', `O aviso de ${formatarData(e.dataAviso)} ficou a ${diffDias(e.dataAviso, e.dataEvento)} dias do evento. A lei pede comunicação com pelo menos 30 dias de antecedência, com atestado da data provável ou certidao da Vara da Infancia.`, 'aviso'));
   else if (avisoOk === true) r.sinais.push(sinal('ok', 'Aviso no prazo', `Aviso dado ${diffDias(e.dataAviso, e.dataEvento)} dias antes do evento, acima do mínimo de 30.`, 'aviso'));
   else r.sinais.push(sinal('atencao', 'Aviso não informado', `Para cumprir os 30 dias, o aviso precisa sair até ${formatarData(avisoLimite)}. Não informado aqui não significa descumprido: significa conferir.`, 'aviso'));
-  r.sinais.push(sinal('ok', 'Estabilidade e férias', `Sem dispensa arbitraria ou sem justa causa do início da licença até um mes depois do fim, ou seja, até ${formatarData(estabilidade)}. O empregado também pode emendar as férias logo depois da licenca.`, 'estabilidade'));
+  r.sinais.push(sinal('ok', 'Estabilidade e férias', `Sem dispensa arbitraria ou sem justa causa do início da licença até um mês depois do fim, ou seja, até ${formatarData(estabilidade)}. O empregado também pode emendar as férias logo depois da licenca.`, 'estabilidade'));
   r.sinais.push(sinal('atencao', 'Reembolso ainda sem passo a passo', 'A lei fala em reembolso em prazo razoável e o decreto remete os termos a Receita Federal, sem prazo nem roteiro fechado na fonte consultada. Não prometa data de reembolso a folha.', 'reembolso'));
   r.listaConferencia = [
     'Confirmar a data do evento no documento: certidao de nascimento, termo de adoção ou guarda.',
@@ -133,7 +133,7 @@ export function avaliar(e, hoje) {
     `Retorno em ${formatarData(retorno)}, com estabilidade até ${formatarData(estabilidade)}.`,
     'Guardar certidao, aviso e registro do eSocial no mesmo dossiê.',
   ];
-  r.alertas = ['Ferramenta educativa de calculo de prazo. Não substitui a folha, o contador nem a orientação juridica do caso concreto.'];
+  r.alertas = ['Ferramenta educativa de calculo de prazo. Não substitui a folha, o contador nem a orientação jurídica do caso concreto.'];
   r.textoPronto = `Licença-paternidade calculada: evento em ${formatarData(e.dataEvento)}, ${total} dias de licença até ${formatarData(fim)}, retorno em ${formatarData(retorno)} e estabilidade até ${formatarData(estabilidade)}. Base legal: Lei 15.371/2026 e Decreto 13.213/2026.`;
   r.detalhe = { base: base.dias, extraDeficiencia, extraCidada, total, fim, retorno, estabilidade, avisoLimite, avisoOk };
   return fechar(r);
