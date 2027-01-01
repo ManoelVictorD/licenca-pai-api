@@ -23,3 +23,12 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Alvo de SLO e orçamento de erro
+SLO de disponibilidade da página publicada: 99,5% ao mês medido pelo
+uptime do GitHub Actions, com error budget de 0,5% (cerca de 3,6 horas
+por mês) antes de congelar mudança que não seja correção. SLO de
+correção do cálculo: 100% dos casos dourados verdes no CI do HEAD;
+qualquer divergência de prazo consome o orçamento inteiro e dispara
+rollback. Latência da API local: resposta em até 200 ms no loopback
+para o cálculo simples, medido no gate de performance.

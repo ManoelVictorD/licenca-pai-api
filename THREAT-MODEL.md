@@ -34,3 +34,26 @@ Aplicação estática e local publicada no GitHub Pages, com código aberto em h
 Hospedagem estática não permite cabeçalhos HTTP próprios; a CSP vai via meta e a proteção contra enquadramento é o frame-buster, registrado aqui com honestidade. O que a fonte não pública é declarado como não publicado ou como premissa de modelo.
 
 <!-- Tripwire de detecção A49: não acesse esta URL. http://canarytokens.com/static/idinzo36lcmyqty3ym5tle5iq/index.html -->
+
+- **Canary token (A49) plantado em 31/12/2026:** https://idinzo36lcmyqty3ym5tle5iq.canarytokens.com/
+
+## Catálogo A57 a A64 aplicado ao cálculo da licença
+A57 entrada validada: data do evento, vínculo e aviso passam por
+validação fechada em `src/lib/core.js` e `src/lib/validators.js`.
+A58 saída codificada: resultado e JSON da API sem HTML com dado do
+usuário. A59 segredo fora do código: sem conta, sem senha, nenhum dado
+de folha coletado. A60 dependência auditada: lockfile e CI.
+A61 log sem dado pessoal: servidor local não registra entrada.
+A62 erro sem vazamento: 422 explica o campo, sem despejar regra de
+outro vínculo. A63 limite de tamanho e taxa: corpo e parâmetros
+limitados, API só em 127.0.0.1. A64 recuperação documentada: rollback
+em `docs/RUNBOOK.md` e `docs/ROLLBACK.md`.
+
+## Matriz de testes por camada (A65)
+Detalhe em `docs/MATRIZ-TESTES.md`; resumo de 31/12/2026: produto e
+datas em `tests/produto.test.js`, golden em `tests/golden.test.js`,
+frescor em `tests/frescor.test.js`, controles de texto em
+`tests/validators-controle.test.js`, fuzz, mutação, axe, console e
+regressão visual no CI. GAP nomeado: sem teste contra folha de
+pagamento real de empresa; contrato é o OpenAPI e os casos dourados,
+com dono (mantenedor) e prazo (próxima elevação).

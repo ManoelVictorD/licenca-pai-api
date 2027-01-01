@@ -23,3 +23,13 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Procedimento de rollback exercitado
+Passo 1: identificar o commit ou recorte que mudou o prazo.
+Passo 2: reverter com `git revert` para a versão anterior conhecida
+boa, sem reescrever a `main`. Passo 3: rodar `npm test` e conferir o
+caso dourado de 04/01/2027 até 13/01/2027 com retorno em 14/01/2027.
+Passo 4: republicar pelo Pages e repetir o caso ao vivo.
+Passo 5: registrar causa e commit revertido no `CHANGELOG.md`.
+Comando de conferência: `npm test` inteiro antes de liberar de novo.
+Exercitado em 31/12/2026 contra a suíte local.

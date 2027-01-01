@@ -39,3 +39,29 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Vereditos ESP-01 a ESP-21 (correção 31/12/2026)
+
+| ID | Departamento | Veredito | Evidência |
+|---|---|---|---|
+| ESP-01 | Produto/requisitos | PASSA | Lei 15.371/2026 e Decreto 13.213/2026: 10 dias a partir de 01/01/2027, aviso de 30 dias e estabilidade em `docs/PRODUTO.md` |
+| ESP-02 | Arquitetura de software | PASSA | Núcleo puro de datas em `src/lib/core.js` compartilhado por tela e API |
+| ESP-03 | UX/UI/design system | PASSA | Linha do tempo da licença, cartões de prazo, tokens próprios |
+| ESP-04 | Front-end | PASSA | Typecheck, console zero, textContent, forced-colors |
+| ESP-05 | Back-end/API | PASSA | OpenAPI, loopback, erros 404, 405 e 422, validação no servidor |
+| ESP-06 | Dados/BI | PASSA | Fonte e data por regra, validade 31/03/2027 com gate de frescor |
+| ESP-07 | Mobile | PASSA | Captura mobile 390 olhada, alvos tocáveis, PWA |
+| ESP-08 | Desktop | N/A | Sem app desktop empacotado: superfície inexistente |
+| ESP-09 | IoT/embarcado | N/A | Sem firmware nem hardware: superfície inexistente |
+| ESP-10 | Cloud/DevOps/SRE | PASSA | Pages, CI, uptime, SLO com alvo e rollback exercitado |
+| ESP-11 | Segurança ofensiva | PASSA | Fuzz de datas e vínculos, entrada hostil recusada, regex de controle corrigida |
+| ESP-12 | Segurança defensiva/AppSec | PASSA | Canário A49 plantado nesta correção, CodeQL, Semgrep, Gitleaks, ZAP |
+| ESP-13 | Privacidade/LGPD | PASSA | Sem conta nem coleta; cálculo só no aparelho ou loopback |
+| ESP-14 | QA/testes todas camadas | PASSA | Golden, coverage com threshold, mutação, axe, visual 3 viewports |
+| ESP-15 | Performance | PASSA | Budget medido, fontes com subset |
+| ESP-16 | Acessibilidade | PASSA | Axe 0 critical/serious, foco visível, forced-colors |
+| ESP-17 | Código limpo/higiene | PASSA | Lint e typecheck reais, módulos curtos |
+| ESP-18 | Documentação/DX | PASSA | API, produto, design, matriz, runbook, SLO e especialistas |
+| ESP-19 | Release/supply chain | PASSA | Lockfile, SBOM, Actions por SHA com actions.lock |
+| ESP-20 | Observabilidade/registro | PASSA | Uptime, runbook específico, health da API local |
+| ESP-21 | Dados/ML/IA | N/A | Sem modelo de ML: superfície inexistente |
